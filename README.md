@@ -1,41 +1,40 @@
-# 📑 PDF İmza Tespit Sistemi (PDF Signature Detection & RAG Pipeline)
+# 📑 PDF İmza Tespit Sistemi
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![YOLOv8](https://img.shields.io/badge/AI-YOLOv8-magenta)
-![RAG](https://img.shields.io/badge/NLP-RAG%20Pipeline-green)
+![NLP](https://img.shields.io/badge/NLP-Embedding-green)
 
-**PDF İmza Tespit Sistemi**, is an intelligent document processing pipeline designed to bridge the gap between **Computer Vision** and **NLP**. 
+**PDF İmza Tespit Sistemi**, PDF belgelerini analiz eden, içerisindeki imzaları yapay zeka ile tespit eden ve metinleri işleyerek vektör haline getiren gelişmiş bir veri işleme hattıdır.
 
-This project automatically detects handwritten signatures in PDF documents using **YOLOv8**, validates sensitive information (Turkish Identity Numbers), and processes the text into semantic chunks with vector embeddings for **Retrieval-Augmented Generation (RAG)** systems.
+Proje, **Bilgisayar Görüsü (Computer Vision)** ve **Doğal Dil İşleme (NLP)** tekniklerini bir arada kullanır.
 
-## 🚀 Key Features
+## 🚀 Temel Özellikler
 
-* **✍️ Signature Detection (Computer Vision):** Utilizes a fine-tuned **YOLOv8** model to locate and classify handwritten signatures within documents with high precision.
-* **🛡️ PII Validation (Data Privacy):** Implements regex and algorithmic validation to detect and verify **Turkish Identity Numbers (TCKN)**, ensuring sensitive data awareness.
-* **🧩 Semantic Chunking (NLP):** Instead of arbitrary splitting, the system divides text based on paragraph structure to preserve semantic meaning.
-* **vector Embedding Generation:** Converts processed text chunks into 384-dimensional vector embeddings using `sentence-transformers` (HuggingFace), ready for Vector Databases (e.g., Pinecone, ChromaDB).
+* **✍️ İmza Tespiti:** Eğitilmiş **YOLOv8** modeli ile belgelerdeki ıslak imzaların konumunu tespit eder.
+* **🛡️ Hassas Veri Doğrulama:** Regex ve algoritma kontrolleriyle **TC Kimlik Numaralarını** doğrular.
+* **🧩 Anlamsal Parçalama (Chunking):** Metinleri rastgele bölmek yerine paragraf yapısına göre anlamlı parçalara ayırır.
+* **🤖 Vektörleştirme (Embedding):** Metin parçalarını `sentence-transformers` kullanarak yapay zeka modellerinin anlayacağı sayısal vektör formatına dönüştürür.
 
-## 🛠️ Tech Stack
+## 🛠️ Kullanılan Teknolojiler
 
-* **Language:** Python
-* **Computer Vision:** Ultralytics YOLOv8, OpenCV
-* **PDF Processing:** PyMuPDF (Fitz)
-* **NLP & Embeddings:** SentenceTransformers, Torch
-* **Data Handling:** NumPy, JSON
+* **Dil:** Python
+* **Görüntü İşleme:** Ultralytics YOLOv8, OpenCV
+* **PDF İşleme:** PyMuPDF (Fitz)
+* **NLP:** SentenceTransformers, Torch
 
-## 📂 Project Structure
+## 📂 Proje Yapısı
 
 ```text
 PDF-Imza-Tespit-Sistemi/
 │
 ├── src/
-│   └── pipeline.py       # Main processing logic (ETL Pipeline)
+│   └── pipeline.py       # Ana işlem kodu
 ├── data/
-│   └── test_doc.pdf      # Input PDF files
+│   └── test_doc.pdf      # Test edilecek PDF dosyası
 ├── models/
-│   └── best.pt           # Custom trained YOLO model (optional)
+│   └── best.pt           # YOLO modeli
 ├── outputs/
-│   ├── images/           # Annotated pages with detected signatures
-│   └── vector_db/        # JSON-based Vector Database & embeddings
-├── requirements.txt      # Project dependencies
-└── README.md             # Project documentation
+│   ├── images/           # İmzası tespit edilen sayfalar
+│   └── vector_db/        # Oluşturulan vektör verileri
+├── requirements.txt      # Gerekli kütüphaneler
+└── README.md             # Dokümantasyon
