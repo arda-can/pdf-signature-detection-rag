@@ -11,7 +11,7 @@ import numpy as np   # Sayısal hesaplamalar
 from sentence_transformers import SentenceTransformer  # Vektör embedding
 
 #Dosya Yolu
-pdf_path = r"c:\Users\ardac\Desktop\Kod\GitHUB\Pdf\gini.pdf"
+pdf_path = r"path\to\your\document.pdf"  # PDF dosya yolu buraya
 pdf_dir = os.path.dirname(pdf_path)
 resim_klasoru = os.path.join(pdf_dir, "resim")
 vektor_klasoru = os.path.join(pdf_dir, "vektor_db")
